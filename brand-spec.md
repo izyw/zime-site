@@ -1,6 +1,6 @@
 # Zime 输入法主页 · 品牌与设计规范（brand-spec）
 
-> 站点：<https://zime.heguluan.com/>（旧地址 <https://izyw.github.io/> 自动跳转）　仓库：`izyw/izyw.github.io`　对象：Zime 输入法 V1.6.7
+> 站点：<https://izyw.github.io/>　仓库：`izyw/izyw.github.io`　对象：Zime 输入法 V1.6.7
 
 ## Design Read
 
