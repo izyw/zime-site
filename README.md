@@ -1,6 +1,6 @@
-# izyw.github.io
+# Zime 输入法主页
 
-Zime 输入法主页（GitHub Pages 用户站）：<https://izyw.github.io/>
+站点：<https://izyw.github.io/zime-site/>（GitHub Pages 项目页；仓库 `izyw/zime-site`，原用户站仓库 `izyw.github.io` 更名而来；页面全部相对路径，挂在 `/zime-site/` 子路径下工作）
 
 单页静态站点，无构建步骤、无外部字体 / CDN / 统计脚本。设计规范、素材来源与事实口径见 [`brand-spec.md`](brand-spec.md)。
 
