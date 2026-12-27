@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zime 输入法 — 纯 Rust 编写的 Windows 中文输入法</title>
+<meta name="description" content="Zime 是一款纯 Rust 编写的 Windows 10/11 中文输入法：全拼与三套双拼、约 187 万条词库、可逐项定制的候选窗与状态栏、本地离线语音、v 键符号面板与截图工具。开源 GPL-3.0，无账号、无遥测。">
+<link rel="canonical" href="https://izyw.github.io/">
+<meta name="theme-color" id="metaTheme" content="#F4F1EA">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zime 输入法">
+<meta property="og:title" content="Zime 输入法 — 把中文，写回纸上。">
+<meta property="og:description" content="纯 Rust 编写的 Windows 中文输入法：全拼与三套双拼、约 187 万条词库、本地离线语音、可定制候选窗与状态栏。开源 GPL-3.0。">
+<meta property="og:url" content="https://izyw.github.io/">
+<meta property="og:image" content="https://izyw.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zime 输入法：把中文，写回纸上。">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/img/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/serif-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    try {
+      var q = new URLSearchParams(location.search).get('theme');
+      var t = (q === 'dark' || q === 'light') ? q : localStorage.getItem('zime-theme');
+      if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.setAttribute('data-theme', t);
+    } catch (e) { d.setAttribute('data-theme', 'light'); }
+  })();
+</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-head" id="siteHead">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="Zime 输入法首页">
+      <img src="assets/img/zime-icon.png" width="32" height="32" alt="">
+      <span class="brand-name">Zime</span>
+      <span class="brand-sub">输入法</span>
+    </a>
+    <nav class="nav" aria-label="页内导航">
+      <a href="#type">特性</a>
+      <a href="#candidates">候选窗</a>
+      <a href="#voice">语音</a>
+      <a href="#settings">设置</a>
+      <a href="#keys">快捷键</a>
+      <a href="#download">下载</a>
+    </nav>
+    <div class="head-acts">
+      <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="切换到深色主题">
+        <svg class="ico-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
+        <svg class="ico-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.2A8.4 8.4 0 0 1 9.8 3.8a8.5 8.5 0 1 0 10.4 10.4Z"/></svg>
+      </button>
+      <a class="icon-btn gh" href="https://github.com/izyw/Zime" target="_blank" rel="noopener" aria-label="Zime 的 GitHub 仓库">
+        <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <a class="btn btn-primary btn-sm" href="#download">下载 V1.6.7</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================== 首屏 ============================== -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-rules" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker reveal"><i></i>ZIME 输入法 · V1.6.7</p>
+        <h1 id="hero-title" class="reveal" style="--d:.06s">把中文，<br>写回纸上<span class="dot">。</span></h1>
+        <p class="lead reveal" style="--d:.12s">Zime 是一款用纯 Rust 编写的 Windows 中文输入法。雾凇拼音全拼与三套双拼、约 187 万条词条、本地离线语音、可逐项定制的候选窗与状态栏——全部在本机完成，不联网也能用。</p>
+        <div class="hero-cta reveal" style="--d:.18s">
+          <a class="btn btn-primary btn-lg" href="https://github.com/izyw/Zime/releases/download/v1.6.7/Zime-1.6.7-setup.exe">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11.2m0 0 4.2-4.2M12 14.7 7.8 10.5M5 19.5h14"/></svg>
+            <span>下载 V1.6.7</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/izyw/Zime" target="_blank" rel="noopener">
+            <span>在 GitHub 查看源码</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg>
+          </a>
+        </div>
+        <ul class="hero-facts reveal" style="--d:.24s">
+          <li>Windows 10 / 11 x64</li>
+          <li>62.7 MB 安装包</li>
+          <li>GPL-3.0 开源</li>
+        </ul>
+      </div>
+
+      <div class="hero-art">
+        <figure class="sheet reveal" style="--d:.14s">
+          <div class="sheet-head">
+            <span>候选窗 · 单栏与双栏</span>
+            <span><span class="only-light">素笺 · 浅色</span><span class="only-dark">暖墨 · 深色</span></span>
+          </div>
+          <div class="cand">
+            <div class="cand-meta">
+              <span class="cand-name">单栏</span>
+              <span class="cand-tag">默认 · 单行紧凑</span>
+              <span class="cand-dims">427 × 44</span>
+            </div>
+            <div class="cand-win">
+              <img class="shot js-themed" src="assets/img/cand_single_light.png" data-light="assets/img/cand_single_light.png" data-dark="assets/img/cand_single_dark.png" width="427" height="44" alt="Zime 候选窗「单栏 · 单行紧凑」实拍：7 个候选排成一行，依次为 1 你好、2 拟好、3 不好、4 你还、5 你是与两个表情候选，最右是更多按钮；不显示拼音行，首选项「你好」加粗、朱砂序号带下划线。">
+            </div>
+            <p class="cand-note">无拼音行：首选项居中在光标处拼音串的正下方；宽度随候选词伸缩，不折行。</p>
+          </div>
+          <div class="cand">
+            <div class="cand-meta">
+              <span class="cand-name">双栏</span>
+              <span class="cand-tag">拼音行 + 候选行</span>
+              <span class="cand-dims">427 × 70</span>
+            </div>
+            <div class="cand-win">
+              <img class="shot js-themed" src="assets/img/cand_double_light.png" data-light="assets/img/cand_double_light.png" data-dark="assets/img/cand_double_dark.png" width="427" height="70" alt="Zime 候选窗「双栏」实拍：上行是拼音串 ni'hao、光标与页码 -1-；下行是 7 个候选（1 你好 为首选项，加粗、朱砂序号带下划线）与两个表情候选、更多按钮，一行排完不折行。">
+            </div>
+            <p class="cand-note">上行拼音串与页码，下行候选词与更多按钮；图示每页 7 个，一行排完不折行。</p>
+          </div>
+        </figure>
+        <figure class="bar-card reveal" style="--d:.26s">
+          <div class="bar-title">状态栏</div>
+          <img class="shot js-themed" src="assets/img/bar_light.png" data-light="assets/img/bar_light.png" data-dark="assets/img/bar_dark.png" width="288" height="36" alt="Zime 状态栏截图：最左为朱砂 Z 图标，其后依次是「中 / 半 / 。， / 简」状态按钮与截图、语音、设置按钮。">
+          <p>左端 Z 图标 · 常态深墨，非默认态朱砂</p>
+        </figure>
+        <span class="seal" aria-hidden="true">素笺</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 其一 · 输入 ============================== -->
+  <section class="sec" id="type" aria-labelledby="type-title">
+    <div class="wrap sec-grid">
+      <header class="rail reveal">
+        <span class="rail-num">其一</span>
+        <span class="rail-name">输入</span>
+      </header>
+      <div class="sec-body">
+        <h2 id="type-title" class="reveal">四套方案，<br>一个越用越顺手的词库。</h2>
+        <p class="sec-lead reveal">全拼基于雾凇拼音 rime-ice，并叠加项目整理的增强词库；双拼提供自然码、微软、小鹤三套键位，与全拼共用核心词库。选过的词按使用次数记入个人词库，候选的次序随之调整。</p>
+
+        <dl class="defs">
+          <div class="def reveal">
+            <dt>全拼</dt>
+            <dd>雾凇拼音 rime-ice 叠加增强词库 zime_extra 与 zime_extra_pin，约 187 万条词条；常用字、联想与长句候选都在。</dd>
+          </div>
+          <div class="def reveal">
+            <dt>双拼</dt>
+            <dd>自然码、微软、小鹤三套键位。切换方案只换编码映射，词库与学习记录不变。</dd>
+          </div>
+          <div class="def reveal">
+            <dt>模糊音</dt>
+            <dd>全拼下 8 组双向模糊音：zh=z、ch=c、sh=s、n=l、f=h、an=ang、en=eng、in=ing，勾选一次双向生效。</dd>
+          </div>
+          <div class="def reveal">
+            <dt>自动纠错</dt>
+            <dd>常见拼写笔误自动纠正，例如 baiidu、badiu 都能得到「百度」，同时保留简拼与常用筛选规则。</dd>
+          </div>
+          <div class="def reveal">
+            <dt>符号与 Emoji</dt>
+            <dd>47 组精确符号码候选追加在首页末尾，不挤掉任何汉字词；Emoji 支持 ZWJ 组合、变体选择符与键帽，经 DirectWrite 与 Direct2D 彩色渲染。</dd>
+          </div>
+        </dl>
+
+        <p class="measured reveal"><span>工程实测（i9-13900H · 记事本宿主）：首字母到候选窗可见 P50 约 2.2 ms，空格上屏约 10.9 ms，连续长文约 2442 字 / 分。实际表现随硬件与宿主程序而异。</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 其二 · 候选窗 ============================== -->
+  <section class="sec" id="candidates" aria-labelledby="cand-title">
+    <div class="wrap sec-grid">
+      <header class="rail reveal">
+        <span class="rail-num">其二</span>
+        <span class="rail-name">候选窗</span>
+      </header>
+      <div class="sec-body">
+        <h2 id="cand-title" class="reveal">眼睛，<br>只需盯住一处。</h2>
+        <p class="sec-lead reveal">默认的「单行 · 紧凑」不显示拼音串：候选窗把首选项词条的中心对准光标处拼音串的中心，让候选落在拼音串正下方。输入时，视线停在拼音串这一处就够了。</p>
+
+        <figure class="specimen reveal">
+          <div class="specimen__shot">
+            <img class="shot js-themed" src="assets/img/cand_double_light.png" data-light="assets/img/cand_double_light.png" data-dark="assets/img/cand_double_dark.png" width="427" height="70" loading="lazy" alt="候选窗「双栏（双行）」形态实拍：上行是带撇号的拼音串 ni'hao 与页码，下行是 7 个候选词与表情候选，一行排完不折行；首选项加粗并有朱砂色批注线。">
+          </div>
+          <figcaption class="specimen__notes">
+            <p class="kicker"><i></i>候选窗 · 双栏形态</p>
+            <h3>首选项，一眼可辨。</h3>
+            <ol>
+              <li><b>组字串与页码</b>　音节以撇号分隔，太长时截断并渐隐；最后一页标「末页」。</li>
+              <li><b>选中候选</b>　加粗、朱砂序号、下方 2px 批注线（比文字再低 3px），另加极浅的朱砂底。</li>
+              <li><b>悬停与按下</b>　墨色 5% 浅底与 9% 深底，移出即取消，不误触上屏。</li>
+              <li><b>更多按钮</b>　翻到下一页余下候选，末页自动灰化禁用。</li>
+              <li><b>出现动画</b>　120 ms 自下上移 4 px 淡入；系统关闭动画时直接呈现。</li>
+            </ol>
+            <p class="fine">图示为「双栏」（设置里的「双行」）形态：上行拼音串，下行候选词（设置 → 外观可切换）。默认的「单栏」（设置里的「单行 · 紧凑」）不显示拼音行，宽度随候选词变宽、不折行。</p>
+          </figcaption>
+        </figure>
+
+        <div class="split">
+          <div class="split__text reveal">
+            <h3>状态栏：默认的，就是完整的。</h3>
+            <p>「中文 / 半角 / 中文符号 / 简体」是常态组合，一律深墨字；只有切到英文、全角、英文标点或繁体时，对应按钮才转为朱砂。</p>
+            <ul class="ticks">
+              <li>最左是朱砂 Z 图标，与托盘图标同款；左键或右键点击都弹出状态栏菜单</li>
+              <li>其后是四个状态开关；右侧是截图、语音与设置按钮，可在设置里逐项勾选，至少保留一个</li>
+              <li>停止输入后自动隐藏，等待时长 1–3600 秒可调（默认 60 秒）；全屏应用时暂不显示；可拖动并记住位置</li>
+            </ul>
+          </div>
+          <figure class="bar-frame reveal">
+            <div class="bar-frame__label"><span>状态栏 · 素笺</span><span>288 × 36</span></div>
+            <img class="shot js-themed" src="assets/img/bar_light.png" data-light="assets/img/bar_light.png" data-dark="assets/img/bar_dark.png" width="288" height="36" loading="lazy" alt="状态栏实拍：朱砂 Z 图标、分隔线、中 半 。， 简、分隔线、相机 麦克风 设置按钮。">
+            <figcaption>宽度与命中区随可见按钮重算；拖到屏幕任意位置，多屏与不同缩放也不出屏。</figcaption>
+          </figure>
+        </div>
+
+        <dl class="specs">
+          <div class="reveal">
+            <dt>候选窗形态</dt>
+            <dd>单行 · 紧凑（默认）/ 单行 · 折行 / 双行 / 展开面板。展开面板为多列网格，列数随字号自适应，底栏翻页。</dd>
+          </div>
+          <div class="reveal">
+            <dt>排列与每页</dt>
+            <dd>横排或竖排（竖排固定单列）；每页 3–10 个候选，默认 7 个。翻页可用 − / =、PageUp / PageDown、滚轮或按钮。</dd>
+          </div>
+          <div class="reveal">
+            <dt>字号与字体</dt>
+            <dd>15–32 px、字重可选；中文字体与拼音字体分别选择，Emoji 候选可关。窗口按所在屏幕 DPI 缩放，跨屏时重建布局。</dd>
+          </div>
+          <div class="reveal">
+            <dt>颜色与材质</dt>
+            <dd>不透明度 85–100%、窗口投影开关、选中浅底开关；背景色、文字色与强调色均可自定义 #RRGGBB，强调色默认朱砂。</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 其三 · 离线语音 ============================== -->
+  <section class="sec band" id="voice" aria-labelledby="voice-title">
+    <div class="wrap sec-grid">
+      <header class="rail reveal">
+        <span class="rail-num">其三</span>
+        <span class="rail-name">离线语音</span>
+      </header>
+      <div class="sec-body">
+        <p class="kicker reveal"><i></i>本地离线 · 按需安装</p>
+        <h2 id="voice-title" class="reveal">松手，字就落下了。</h2>
+        <p class="sec-lead reveal">语音默认完全在本机完成：按住热键说话，草稿以虚线下划线的预编辑随说随改；松手定稿，直接提交上屏。也支持按一下开始、再按一下结束，或点状态栏右侧的麦克风按钮。按住期间上方气泡实时显示识别文本，按 Esc 取消。</p>
+
+        <div class="stats">
+          <div class="stat reveal">
+            <p class="stat-num">0.64<span>%</span></p>
+            <p class="stat-cap">100 条基准的整句字错率（CER）。X-ASR 480 ms 流式模型，中英混说、自动标点、int8 量化。</p>
+          </div>
+          <div class="stat reveal" style="--d:.08s">
+            <p class="stat-num">480<span>ms</span></p>
+            <p class="stat-cap">流式识别窗口，边说边出字。一个语音包同时覆盖中文、英文与中英混说，基于 sherpa-onnx 运行。</p>
+          </div>
+          <div class="stat reveal" style="--d:.16s">
+            <p class="stat-num">33.8<span>ms</span></p>
+            <p class="stat-cap">松手到定稿的平均耗时（100 条基准实测），含语言层整理后直接提交上屏。</p>
+          </div>
+        </div>
+
+        <ul class="notes">
+          <li class="reveal"><b>按需安装，逐文件校验。</b>识别模型不随安装包分发；语音包约 131.7 MB，在设置「语音」页下载或从本地 zip 安装，按清单核对大小与 SHA-256，坏包一律拒绝。</li>
+          <li class="reveal"><b>语言层整理。</b>去掉中英之间多余的空格，规范 GitHub、PPT 等专有名词大小写；支持用户同音替换词典 lexicon.tsv。</li>
+          <li class="reveal"><b>安静场景优化。</b>Silero VAD 在松手定稿前裁掉首尾长静音——首、尾静音各自 ≥ 1.2 秒才裁，短静音与流式草稿不受影响。</li>
+          <li class="reveal"><b>云端识别可选。</b>内置 OpenAI 兼容接口适配，默认关闭；必须手动勾选「同意发送音频到云端」才会请求，失败或为空自动回退本地结果。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 其四 · 工具 ============================== -->
+  <section class="sec" id="tools" aria-labelledby="tools-title">
+    <div class="wrap sec-grid">
+      <header class="rail reveal">
+        <span class="rail-num">其四</span>
+        <span class="rail-name">工具</span>
+      </header>
+      <div class="sec-body">
+        <h2 id="tools-title" class="reveal">想打的符号，<br>不必离开键盘。</h2>
+        <p class="sec-lead reveal">从 v 键唤出的符号面板，到按自己习惯长出来的短语与标点键，再到随手框选的截图——常用的东西，都在手边。</p>
+
+        <div class="tools">
+          <article class="tool reveal">
+            <span class="tool-tag">72 类 · 264 个分类键 · 4826 个符号</span>
+            <h3>v 键符号面板</h3>
+            <p>输入 <code>v</code> 唤出分类面板（标点、数学、箭头、货币、音标、序号、几何图形等），选分类进入分页符号网格：<code>←</code> <code>→</code> 翻页，回车或数字直接上屏，<code>Esc</code> 取消。也可以直接敲分类码，例如 <code>v32</code> 得到 ↓。每页项数跟随候选窗的每页候选数。</p>
+          </article>
+          <article class="tool reveal" style="--d:.06s">
+            <span class="tool-tag">最多 500 条 · 单条 ≤ 1000 字</span>
+            <h3>自定义短语</h3>
+            <p>在「词库 → 自定义短语」里把缩写代码映射到一段文字，例如 <code>dz</code> 展开为收件地址。支持换行与 <code>{date}</code>、<code>{time}</code>、<code>{datetime}</code>；输入完整代码时，候选最前显示首行摘要，上屏展开全文。</p>
+          </article>
+          <article class="tool reveal" style="--d:.12s">
+            <span class="tool-tag">默认 2 条规则 · 32 个按键 · 60 个预设</span>
+            <h3>自定义标点键</h3>
+            <p>装好即带 <code>[</code> → 「」、<code>{</code> → 〔〕 两条规则，可删可增。按键覆盖主键盘全部 32 个符号键，目标符号有 60 个预设，也能自定义 1–8 个字符；填左半符号会自动补全并把光标停在中间。</p>
+          </article>
+          <article class="tool reveal" style="--d:.18s">
+            <span class="tool-tag">Alt + A · 窗口预选 · 20 步撤销</span>
+            <h3>截图工具</h3>
+            <p>整屏冻结压暗后进入：悬停预选顶层窗口，或拖拽框选任意区域，选区保持可调。矩形、椭圆、箭头、画笔、马赛克与文字标注，顺时针旋转；「完成」写入剪贴板，「保存」存为 PNG。</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 其五 · 设置 ============================== -->
+  <section class="sec" id="settings" aria-labelledby="settings-title">
+    <div class="wrap sec-grid">
+      <header class="rail reveal">
+        <span class="rail-num">其五</span>
+        <span class="rail-name">设置</span>
+      </header>
+      <div class="sec-body">
+        <h2 id="settings-title" class="reveal">八页设置，<br>把习惯交还给你。</h2>
+        <p class="sec-lead reveal">独立的 iced 设置界面，草稿式编辑：改动先在界面里预览，点「应用」或「确定」才写入 config.ini；每张卡片都能单独恢复默认，整份配置可导出为 .ini 备份。浅色与深色沿用同一套素笺配色。</p>
+
+        <div class="set-grid">
+          <ol class="tablist">
+            <li class="reveal"><span class="tab-name">常用</span><span class="tab-desc">状态栏按钮与自动隐藏、输入方案、模糊音、符号与自定义标点键、配置导入导出</span></li>
+            <li class="reveal"><span class="tab-name">外观</span><span class="tab-desc">主题、不透明度、投影；候选窗形态与排列、每页候选数、字号字重与字体、选中浅底与配色</span></li>
+            <li class="reveal"><span class="tab-name">快捷键</span><span class="tab-desc">8 个全局热键逐个开关与录制；语音「按住说话」或「按一下开始」</span></li>
+            <li class="reveal"><span class="tab-name">输入法</span><span class="tab-desc">输入法管理器：调整 Win+空格 顺序、设为默认、录制切换快捷键、移除与恢复</span></li>
+            <li class="reveal"><span class="tab-name">语音</span><span class="tab-desc">离线语音包的下载与本地安装、用户词典、可选的云端识别</span></li>
+            <li class="reveal"><span class="tab-name">词库</span><span class="tab-desc">用户词典学习开关、词条浏览与清理、TSV 导入导出、自定义短语</span></li>
+            <li class="reveal"><span class="tab-name">更新</span><span class="tab-desc">检查更新、版本说明与校验信息、下载并安装</span></li>
+            <li class="reveal"><span class="tab-name">关于</span><span class="tab-desc">版本与许可、导出诊断包、打开配置 / 日志 / 崩溃目录</span></li>
+          </ol>
+
+          <figure class="shot-frame reveal" style="--d:.08s">
+            <div class="shot-frame__win">
+              <img class="shot js-themed" src="assets/img/settings_light_appearance.png" data-light="assets/img/settings_light_appearance.png" data-dark="assets/img/settings_dark_appearance.png" width="716" height="799" loading="lazy" alt="Zime 设置界面「外观」页截图：顶部是实时预览，下方是外观与候选窗口两组设置卡片。">
+            </div>
+            <figcaption>设置 · 外观（V1.6.7 重排）：实时预览固定在顶部，「外观」与「候选窗口」分组排布，保留全部可设置项；随站点主题在素笺浅色与暖墨深色之间切换。</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 其六 · 快捷键 ============================== -->
+  <section class="sec" id="keys" aria-labelledby="keys-title">
+    <div class="wrap sec-grid">
+      <header class="rail reveal">
+        <span class="rail-num">其六</span>
+        <span class="rail-name">快捷键</span>
+      </header>
+      <div class="sec-body">
+        <h2 id="keys-title" class="reveal">八个热键，<br>改到你顺手。</h2>
+        <p class="sec-lead reveal">在「设置 → 快捷键」逐个开关、按下即录制；与系统或其他输入法冲突时当场提示并保留原键。装好后默认开启的只有截图与简繁切换两项。</p>
+
+        <ul class="keys">
+          <li class="key-row reveal">
+            <div class="key-what"><strong>框选截图</strong><span>框选屏幕区域，标注后进剪贴板或存为 PNG</span></div>
+            <div class="combo"><kbd>Alt</kbd><i>+</i><kbd>A</kbd></div>
+            <div class="key-state is-on"><i></i>默认开启</div>
+          </li>
+          <li class="key-row reveal">
+            <div class="key-what"><strong>简 / 繁切换</strong><span>切换繁体中文输出</span></div>
+            <div class="combo"><kbd>Ctrl</kbd><i>+</i><kbd>Shift</kbd><i>+</i><kbd>F</kbd></div>
+            <div class="key-state is-on"><i></i>默认开启</div>
+          </li>
+          <li class="key-row reveal">
+            <div class="key-what"><strong>中 / 英切换</strong><span>切换英文输入，与状态栏「中 / 英」同一开关</span></div>
+            <div class="combo"><kbd>Ctrl</kbd><i>+</i><kbd>Alt</kbd><i>+</i><kbd>E</kbd></div>
+            <div class="key-state"><i></i>默认关闭</div>
+          </li>
+          <li class="key-row reveal">
+            <div class="key-what"><strong>半角 / 全角切换</strong><span>切换全角字符输出</span></div>
+            <div class="combo"><kbd>Ctrl</kbd><i>+</i><kbd>Alt</kbd><i>+</i><kbd>F</kbd></div>
+            <div class="key-state"><i></i>默认关闭</div>
+          </li>
+          <li class="key-row reveal">
+            <div class="key-what"><strong>中 / 英标点切换</strong><span>切换中文标点与英文标点</span></div>
+            <div class="combo"><kbd>Ctrl</kbd><i>+</i><kbd>Alt</kbd><i>+</i><kbd>H</kbd></div>
+            <div class="key-state"><i></i>默认关闭</div>
+          </li>
+          <li class="key-row reveal">
+            <div class="key-what"><strong>显示 / 隐藏状态栏</strong><span>临时收起右下角状态栏，再按一次恢复</span></div>
+            <div class="combo"><kbd>Ctrl</kbd><i>+</i><kbd>Alt</kbd><i>+</i><kbd>B</kbd></div>
+            <div class="key-state"><i></i>默认关闭</div>
+          </li>
+          <li class="key-row reveal">
+            <div class="key-what"><strong>打开 Zime 设置</strong><span>随时唤出设置窗口</span></div>
+            <div class="combo"><kbd>Ctrl</kbd><i>+</i><kbd>Alt</kbd><i>+</i><kbd>S</kbd></div>
+            <div class="key-state"><i></i>默认关闭</div>
+          </li>
+          <li class="key-row reveal">
+            <div class="key-what"><strong>语音输入</strong><span>按住说话、松手结束，或按一下开始、再按一下结束；按 Esc 取消</span></div>
+            <div class="combo"><kbd>Ctrl</kbd><i>+</i><kbd>Alt</kbd><i>+</i><kbd>V</kbd></div>
+            <div class="key-state"><i></i>默认关闭</div>
+          </li>
+        </ul>
+        <p class="keys-note reveal">Shift 单击切换中 / 英，按住 Shift 或开启 Caps Lock 直接输入大写英文。状态栏按钮悬停约 0.4 秒会显示动作名；热键已启用时附当前键位。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 其七 · 安装与更新 ============================== -->
+  <section class="sec" id="download" aria-labelledby="download-title">
+    <div class="wrap sec-grid">
+      <header class="rail reveal">
+        <span class="rail-num">其七</span>
+        <span class="rail-name">安装与更新</span>
+      </header>
+      <div class="sec-body">
+        <h2 id="download-title" class="reveal">四步，装好。</h2>
+        <p class="sec-lead reveal">安装包只从本项目的 GitHub Releases 分发；在线更新读取同一处的 manifest.txt，比对版本并校验 SHA-256 后静默覆盖安装，配置、词库与语音包都会保留。</p>
+
+        <div class="get-grid">
+          <ol class="steps">
+            <li class="step reveal">
+              <span class="step-num">01</span>
+              <div class="step-body">
+                <h3>下载安装包</h3>
+                <p><code>Zime-1.6.7-setup.exe</code>，64 位安装包，62.7 MB（65,700,774 字节）。也可在 GitHub Releases 页面手动选择 Assets 下载。</p>
+              </div>
+            </li>
+            <li class="step reveal">
+              <span class="step-num">02</span>
+              <div class="step-body">
+                <h3>运行并允许提权</h3>
+                <p>双击后在 UAC 提示中选「是」。默认安装到 <code>C:\Program Files\Zime</code>，也可改成其它带盘符的目录。</p>
+              </div>
+            </li>
+            <li class="step reveal">
+              <span class="step-num">03</span>
+              <div class="step-body">
+                <h3>等待安装器完成</h3>
+                <p>注册 64 位 TSF 输入法、创建开始菜单与桌面快捷方式、开启开机自启、预热词库并启动后台服务。完成后点「完成」打开设置。</p>
+              </div>
+            </li>
+            <li class="step reveal">
+              <span class="step-num">04</span>
+              <div class="step-body">
+                <h3>按 Win + 空格 切换</h3>
+                <p>在任意 64 位可打字应用（记事本、浏览器、Office）中切到「Zime 输入法」。若输入法列表里尚未出现，注销或重启一次。</p>
+              </div>
+            </li>
+          </ol>
+
+          <aside class="dl-panel reveal" style="--d:.08s" aria-label="下载 V1.6.7">
+            <div class="dl-head">
+              <div>
+                <p class="dl-ver">V1.6.7</p>
+                <p class="dl-sub">正式版 · 2026-12-28 · Windows 10 / 11 x64</p>
+              </div>
+              <img src="assets/img/zime-icon.png" width="46" height="46" alt="">
+            </div>
+            <a class="btn btn-primary btn-block" href="https://github.com/izyw/Zime/releases/download/v1.6.7/Zime-1.6.7-setup.exe">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11.2m0 0 4.2-4.2M12 14.7 7.8 10.5M5 19.5h14"/></svg>
+              <span>下载安装包 · 62.7 MB</span>
+            </a>
+            <a class="dl-alt" href="https://github.com/izyw/Zime/releases" target="_blank" rel="noopener">在 GitHub Releases 查看全部版本 <span aria-hidden="true">↗</span></a>
+
+            <div class="dl-hash">
+              <div class="dl-hash-head">
+                <span>SHA-256</span>
+                <button class="copy-btn" type="button" data-copy="24758dc31c292465a1d9600a27a14bdb834de1230abd61c3e491a26041e91c84" aria-label="复制安装包的 SHA-256 校验值">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+                  <span>复制</span>
+                </button>
+              </div>
+              <code class="hash">24758dc31c292465a1d9600a27a14bdb834de1230abd61c3e491a26041e91c84</code>
+              <p class="dl-verify">PowerShell 校验：<code>Get-FileHash .\Zime-1.6.7-setup.exe -Algorithm SHA256</code></p>
+            </div>
+            <p class="dl-note">文件大小 65,700,774 字节。需要 Windows 10 / 11（64 位）；32 位程序由系统输入法接管。卸载可在系统设置中完成，用户配置与词库会保留。</p>
+          </aside>
+        </div>
+
+        <div class="recent">
+          <div class="recent-head reveal">
+            <h3>最近的更新</h3>
+            <a href="https://github.com/izyw/Zime/blob/main/CHANGELOG.md" target="_blank" rel="noopener">完整更新日志 ↗</a>
+          </div>
+          <div class="recent-grid">
+            <article class="rel reveal">
+              <div class="rel-ver"><strong>V1.6.7</strong><time datetime="2026-12-28">2026-12-28</time></div>
+              <p>修复升级后候选窗首次透明、单栏首选项居中、右键候选后左键不上屏；统一状态栏配色与左侧 Z 图标，默认值定为浅色、单行紧凑、7 个候选与 Alt+A，并重排设置外观页。</p>
+            </article>
+            <article class="rel reveal" style="--d:.06s">
+              <div class="rel-ver"><strong>V1.6.6</strong><time datetime="2026-12-27">2026-12-27</time></div>
+              <p>关窗或取消时未保存改动先确认；新增升级提示卡片、窗口位置记忆、短语编辑与卡片级恢复默认；全屏应用时暂不显示状态栏。</p>
+            </article>
+            <article class="rel reveal" style="--d:.12s">
+              <div class="rel-ver"><strong>V1.6.5</strong><time datetime="2026-12-27">2026-12-27</time></div>
+              <p>自定义标点键默认收起、点击展开；按键补齐主键盘全部 32 个符号键；目标符号改为下拉，60 个预设另加自定义输入。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="#top" aria-label="回到页面顶部">
+          <img src="assets/img/zime-icon.png" width="32" height="32" alt="">
+          <span class="brand-name">Zime</span>
+          <span class="brand-sub">输入法</span>
+        </a>
+        <p>纯 Rust 编写的 Windows 中文输入法。全拼与三套双拼、本地离线语音、可逐项定制的候选窗与状态栏；无账号、无遥测。</p>
+      </div>
+      <nav class="foot-cols" aria-label="相关链接">
+        <div>
+          <h2 class="foot-h">项目</h2>
+          <ul>
+            <li><a href="https://github.com/izyw/Zime" target="_blank" rel="noopener">GitHub 仓库</a></li>
+            <li><a href="https://github.com/izyw/Zime/releases" target="_blank" rel="noopener">发布记录</a></li>
+            <li><a href="https://github.com/izyw/Zime/blob/main/CHANGELOG.md" target="_blank" rel="noopener">更新日志</a></li>
+            <li><a href="https://github.com/izyw/Zime/issues" target="_blank" rel="noopener">问题反馈</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="foot-h">文档</h2>
+          <ul>
+            <li><a href="https://github.com/izyw/Zime/blob/main/README.md" target="_blank" rel="noopener">使用说明 README</a></li>
+            <li><a href="https://github.com/izyw/Zime/blob/main/LICENSE" target="_blank" rel="noopener">GPL-3.0 许可证</a></li>
+            <li><a href="https://github.com/izyw/Zime/releases/latest/download/manifest.txt" target="_blank" rel="noopener">更新清单 manifest.txt</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <p class="foot-thanks">词库基于雾凇拼音 rime-ice，输入引擎为 librime，离线语音使用 sherpa-onnx 与 X-ASR 模型；站内字体 Noto Sans SC、Noto Serif SC 与 Cascadia Mono，均以 SIL OFL 1.1 授权。</p>
+    <div class="foot-bottom">
+      <p>© 2026 Zime 项目作者及贡献者 · 以 GPL-3.0-or-later 许可发布</p>
+      <p>本页由 GitHub Pages 托管</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

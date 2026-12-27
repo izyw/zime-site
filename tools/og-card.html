@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Zime 输入法 · 社交分享图 1200×630</title>
+<style>
+  @font-face { font-family: "Zime Serif"; src: url("../assets/fonts/serif-900.woff2") format("woff2"); font-weight: 900; font-display: block; }
+  @font-face { font-family: "Zime Serif"; src: url("../assets/fonts/serif-600.woff2") format("woff2"); font-weight: 600; font-display: block; }
+  @font-face { font-family: "Zime Sans"; src: url("../assets/fonts/sans-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+  @font-face { font-family: "Zime Sans"; src: url("../assets/fonts/sans-600.woff2") format("woff2"); font-weight: 600; font-display: block; }
+  @font-face { font-family: "Zime Mono"; src: url("../assets/fonts/mono-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    background: #F4F1EA;
+    color: #1B1A18;
+    font-family: "Zime Sans", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    font-size: 17px;
+    line-height: 1.8;
+  }
+  .rules {
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(90deg, rgba(27, 26, 24, .06) 0 1px, transparent 1px 120px);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .5) 70%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .5) 70%, transparent 100%);
+  }
+  .top, .main { position: relative; }
+  .top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 46px 72px 0;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand img { width: 42px; height: 42px; border-radius: 10px; display: block; }
+  .brand b { font-family: "Zime Serif", serif; font-weight: 900; font-size: 30px; letter-spacing: .01em; line-height: 1; }
+  .brand i { width: 1px; height: 20px; background: #CFC9BC; }
+  .brand span { font-size: 14px; letter-spacing: .16em; color: #6F6B63; }
+  .site { display: flex; align-items: center; gap: 10px; font-family: "Zime Mono", monospace; font-size: 14px; color: #6F6B63; letter-spacing: .02em; }
+  .site::before { content: ""; width: 6px; height: 6px; background: #C2462C; }
+
+  .main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+    gap: 50px;
+    align-items: center;
+    padding: 30px 72px 0;
+  }
+  .kicker { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: .2em; color: #6F6B63; }
+  .kicker::before { content: ""; width: 6px; height: 6px; background: #C2462C; }
+  h1 {
+    margin: 20px 0 22px;
+    font-family: "Zime Serif", serif;
+    font-weight: 900;
+    font-size: 86px;
+    line-height: 1.12;
+    letter-spacing: .01em;
+  }
+  h1 .dot { color: #C2462C; }
+  .lead { max-width: 26em; font-size: 19px; line-height: 1.85; color: #67645E; }
+  .facts { display: flex; align-items: center; gap: 22px; margin-top: 26px; font-size: 14px; color: #6F6B63; letter-spacing: .02em; }
+  .facts b { font-weight: 600; color: #1B1A18; }
+  .facts i { width: 3px; height: 3px; border-radius: 50%; background: #6F6B63; opacity: .7; }
+
+  .art { position: relative; }
+  .sheet {
+    position: relative;
+    padding: 20px 22px 22px;
+    background: #FFFFFF;
+    border: 1px solid #E3DFD6;
+    border-radius: 16px;
+    box-shadow: 0 2px 4px rgba(27, 26, 24, .05), 0 32px 64px -36px rgba(27, 26, 24, .38);
+  }
+  .sheet-head {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; padding: 0 52px 10px 2px; margin-bottom: 12px;
+    border-bottom: 1px solid #E3DFD6;
+    font-size: 12px; font-weight: 600; letter-spacing: .14em; color: #6F6B63;
+  }
+  .cand + .cand { margin-top: 12px; padding-top: 12px; border-top: 1px solid #E3DFD6; }
+  .cand-meta { display: flex; align-items: baseline; gap: 9px; padding: 0 2px; }
+  .cand-name { font-family: "Zime Serif", serif; font-weight: 600; font-size: 19px; line-height: 1.3; letter-spacing: .04em; }
+  .cand-tag { font-size: 11px; font-weight: 600; letter-spacing: .12em; color: #6F6B63; }
+  .cand-dims { margin-left: auto; font-family: "Zime Mono", monospace; font-size: 10.5px; color: #6F6B63; }
+  .cand-win {
+    margin-top: 7px;
+    border: 1px solid #E3DFD6;
+    border-radius: 11px;
+    background: #FFFFFF;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(27, 26, 24, .05), 0 16px 36px -24px rgba(27, 26, 24, .28);
+  }
+  .cand-win img { display: block; width: 100%; height: auto; }
+  .seal {
+    position: absolute; top: -14px; right: -6px;
+    display: grid; place-items: center;
+    width: 52px; height: 52px; padding: 5px 0;
+    background: #C2462C; color: #FFFFFF;
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .26), 0 8px 18px -8px rgba(194, 70, 44, .45);
+    font-family: "Zime Serif", serif; font-weight: 600; font-size: 17px; line-height: 1; letter-spacing: .06em;
+    writing-mode: vertical-rl;
+    transform: rotate(2deg);
+  }
+</style>
+</head>
+<body>
+  <div class="rules" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="brand">
+      <img src="../assets/img/zime-icon.png" alt="">
+      <b>Zime</b><i></i><span>输入法</span>
+    </div>
+    <div class="site">izyw.github.io</div>
+  </header>
+
+  <main class="main">
+    <section>
+      <p class="kicker">ZIME 输入法 · V1.6.7</p>
+      <h1>把中文，<br>写回纸上<span class="dot">。</span></h1>
+      <p class="lead">纯 Rust 编写的 Windows 中文输入法：全拼与三套双拼、本地离线语音、可逐项定制的候选窗与状态栏。</p>
+      <p class="facts"><b>Windows 10 / 11 x64</b><i></i>62.7 MB 安装包<i></i>GPL-3.0 开源</p>
+    </section>
+
+    <section class="art" aria-hidden="true">
+      <div class="sheet">
+        <div class="sheet-head"><span>候选窗 · 单栏与双栏</span><span>素笺 · 浅色</span></div>
+        <div class="cand">
+          <div class="cand-meta"><span class="cand-name">单栏</span><span class="cand-tag">默认 · 单行紧凑</span><span class="cand-dims">427 × 44</span></div>
+          <div class="cand-win"><img src="../assets/img/cand_single_light.png" width="427" height="44" alt=""></div>
+        </div>
+        <div class="cand">
+          <div class="cand-meta"><span class="cand-name">双栏</span><span class="cand-tag">拼音行 + 候选行</span><span class="cand-dims">427 × 70</span></div>
+          <div class="cand-win"><img src="../assets/img/cand_double_light.png" width="427" height="70" alt=""></div>
+        </div>
+      </div>
+      <span class="seal">素笺</span>
+    </section>
+  </main>
+</body>
+</html>
