@@ -1,6 +1,6 @@
 # Zime 输入法主页 · 品牌与设计规范（brand-spec）
 
-> 站点：<https://izyw.github.io/zime-site/>　仓库：`izyw/zime-site`　对象：Zime 输入法 V2.0.2
+> 站点：<https://izyw.github.io/zime-site/>　仓库：`izyw/zime-site`　对象：Zime 输入法 V2.0.3
 
 ## Design Read
 
@@ -88,5 +88,5 @@ brand-fidelity: 10
 
 ## 事实口径
 
-- 全部功能、数字、版本（V2.0.2）、安装包大小（78,819,327 字节）与 SHA-256 均取自 `zime/README.md`、`CHANGELOG.md`、`crates/zime-settings/src/main.rs`（`HOT_ACTS`）与 GitHub Release `v2.0.2`，未编造数据、评价或 logo 墙。
+- 全部功能、数字、版本（V2.0.3）、安装包大小（78,821,484 字节）与 SHA-256 均取自 `zime/README.md`、`CHANGELOG.md`、`crates/zime-settings/src/main.rs`（`HOT_ACTS`）与 GitHub Release `v2.0.3`，未编造数据、评价或 logo 墙。
 - 热键默认值以 `HOT_ACTS` 为准：仅「框选截图 `Alt+A`」「简 / 繁切换 `Ctrl+Shift+F`」默认开启，其余六项默认关闭（含语音输入 `Ctrl+Alt+V`）。
