@@ -1,6 +1,6 @@
 # Zime 输入法主页 · 品牌与设计规范（brand-spec）
 
-> 站点：<https://izyw.github.io/zime-site/>　仓库：`izyw/zime-site`　对象：Zime 输入法 V1.6.7
+> 站点：<https://izyw.github.io/zime-site/>　仓库：`izyw/zime-site`　对象：Zime 输入法 V2.0
 
 ## Design Read
 
@@ -16,7 +16,7 @@ asset-dependence: 9
 brand-fidelity: 10
 ```
 
-**一句话方向**：把主页做成一本摊开的「笺谱」——纸是底，墨是字，朱砂只用于该被看见的地方（按钮、序号、批注线、印章）；产品影像全部用 V1.6.7 的真实截图，浅色内容对应「素笺」、深色内容对应「暖墨」，站点主题切换时实拍图同步切换。
+**一句话方向**：把主页做成一本摊开的「笺谱」——纸是底，墨是字，朱砂只用于该被看见的地方（按钮、序号、批注线、印章）；产品影像全部用 Zime 的真实截图，浅色内容对应「素笺」、深色内容对应「暖墨」，站点主题切换时实拍图同步切换。
 
 ## 真实素材（Asset Protocol）
 
@@ -88,5 +88,5 @@ brand-fidelity: 10
 
 ## 事实口径
 
-- 全部功能、数字、版本（V1.6.7）、安装包大小（65,700,774 字节）与 SHA-256 均取自 `zime/README.md`、`CHANGELOG.md`、`crates/zime-settings/src/main.rs`（`HOT_ACTS`）与 GitHub Release `v1.6.7`，未编造数据、评价或 logo 墙。
+- 全部功能、数字、版本（V2.0）、安装包大小（78,811,956 字节）与 SHA-256 均取自 `zime/README.md`、`CHANGELOG.md`、`crates/zime-settings/src/main.rs`（`HOT_ACTS`）与 GitHub Release `v2.0.0`，未编造数据、评价或 logo 墙。
 - 热键默认值以 `HOT_ACTS` 为准：仅「框选截图 `Alt+A`」「简 / 繁切换 `Ctrl+Shift+F`」默认开启，其余六项默认关闭（含语音输入 `Ctrl+Alt+V`）。

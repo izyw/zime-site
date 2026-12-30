@@ -11,7 +11,7 @@ index.html              单页（首屏 / 输入 / 候选窗 / 离线语音 / �
 assets/css/style.css    设计 token 与全部样式（含深浅两套主题、响应式与 prefers-reduced-motion）
 assets/js/main.js       主题切换（换图 + 记忆 + 跟随系统）、顶栏滚动线、印章落定、reveal、复制 SHA-256
 assets/fonts/*.woff2    Noto Serif SC / Noto Sans SC / Cascadia Mono 子集（SIL OFL 1.1）
-assets/img/*            品牌图标与 Zime V1.6.7 实机截图（候选窗单栏 / 双栏、状态栏、设置外观页）及 og.png
+assets/img/*            品牌图标与 Zime 实机截图（候选窗单栏 / 双栏、状态栏、设置外观页）及 og.png
 tools/subset_fonts.py   按页面用字重建 assets/fonts/*.woff2
 tools/og-card.html      社交分享图源文件（1200×630，渲染为 assets/img/og.png）
 brand-spec.md           品牌与设计规范（素材表、token、信息架构、事实口径）
