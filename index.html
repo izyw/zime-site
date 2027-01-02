@@ -62,7 +62,7 @@
       <a class="icon-btn gh" href="https://github.com/izyw/Zime" target="_blank" rel="noopener" aria-label="Zime 的 GitHub 仓库">
         <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
       </a>
-      <a class="btn btn-primary btn-sm" href="#download">下载 V2.1.4</a>
+      <a class="btn btn-primary btn-sm" href="#download">下载 V2.1.5</a>
     </div>
   </div>
 </header>
@@ -74,13 +74,13 @@
     <div class="hero-rules" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="kicker reveal"><i></i>ZIME 输入法 · V2.1.4</p>
+        <p class="kicker reveal"><i></i>ZIME 输入法 · V2.1.5</p>
         <h1 id="hero-title" class="reveal" style="--d:.06s">把中文，<br>写回纸上<span class="dot">。</span></h1>
-        <p class="lead reveal" style="--d:.12s">Zime 是一款用纯 Rust 编写的 Windows 中文输入法，内置自研纯 Rust 拼音引擎；雾凇拼音全拼与三套双拼、约 187 万条词条、本地离线语音、可逐项定制的候选窗与状态栏——全部在本机完成，不联网也能用。</p>
+        <p class="lead reveal" style="--d:.12s">Zime 是一款用纯 Rust 编写的 Windows 中文输入法，内置自研纯 Rust 拼音引擎；雾凇拼音全拼与三套双拼、约 187 万条词条、本地离线语音、可逐项定制的候选窗与状态栏，以及独立的我的词管理与统一备份中心——全部在本机完成，不联网也能用。</p>
         <div class="hero-cta reveal" style="--d:.18s">
-          <a class="btn btn-primary btn-lg" href="https://github.com/izyw/Zime/releases/download/v2.1.4/Zime-2.1.4-setup.exe">
+          <a class="btn btn-primary btn-lg" href="https://github.com/izyw/Zime/releases/download/v2.1.5/Zime-2.1.5-setup.exe">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11.2m0 0 4.2-4.2M12 14.7 7.8 10.5M5 19.5h14"/></svg>
-            <span>下载 V2.1.4</span>
+            <span>下载 V2.1.5</span>
           </a>
           <a class="btn btn-ghost btn-lg" href="https://github.com/izyw/Zime" target="_blank" rel="noopener">
             <span>在 GitHub 查看源码</span>
@@ -89,7 +89,7 @@
         </div>
         <ul class="hero-facts reveal" style="--d:.24s">
           <li>Windows 10 / 11 x64</li>
-          <li>67.3 MB 安装包</li>
+          <li>117.7 MB 安装包</li>
           <li>GPL-3.0 开源</li>
         </ul>
       </div>
@@ -196,8 +196,9 @@
             <h3>首选项，一眼可辨。</h3>
             <ol>
               <li><b>组字串与页码</b>　音节以撇号分隔，太长时截断并渐隐；最后一页标「末页」。</li>
-              <li><b>选中候选</b>　加粗、朱砂序号、下方 2px 批注线（比文字再低 3px），另加极浅的朱砂底。</li>
+              <li><b>选中候选</b>　加粗、朱砂序号、下方 2px 下划线（比文字再低 3px）；选中底色与下划线色都能在设置里单独自定义，默认沿用浅朱砂底与强调色。</li>
               <li><b>悬停与按下</b>　墨色 5% 浅底与 9% 深底，移出即取消，不误触上屏。</li>
+              <li><b>字体平滑</b>　灰度抗锯齿 + 自然对称光栅化 + 类 macOS 的 gamma / 对比度参数，笔画更饱满细腻，圆角与半透明底上无彩色镶边。</li>
               <li><b>更多按钮</b>　翻到下一页余下候选，末页自动灰化禁用。</li>
               <li><b>出现动画</b>　120 ms 自下上移 4 px 淡入；系统关闭动画时直接呈现。</li>
             </ol>
@@ -207,12 +208,12 @@
 
         <div class="split">
           <div class="split__text reveal">
-            <h3>状态栏：默认的，就是完整的。</h3>
-            <p>「中文 / 半角 / 中文符号 / 简体」是常态组合，一律深墨字；只有切到英文、全角、英文标点或繁体时，对应按钮才转为朱砂。</p>
+            <h3>状态栏：收紧成一条，需要时再展开。</h3>
+            <p>默认开启「紧凑模式」：平时只显示 Z 图标、中 / 英状态与一个「>」窄箭头，整条状态栏约 90 多像素；只有鼠标指向「>」时才会展开，并且从箭头位置单侧向左拉开，箭头本身停在原处作为衔接点，移出后自动收回。</p>
             <ul class="ticks">
-              <li>最左是朱砂 Z 图标，与托盘图标同款；左键或右键点击都弹出状态栏菜单</li>
-              <li>其后是四个状态开关；右侧是截图、语音与设置按钮，可在设置里逐项勾选，至少保留一个</li>
-              <li>停止输入后自动隐藏，等待时长 1–3600 秒可调（默认 60 秒）；全屏应用时暂不显示；可拖动并记住位置</li>
+              <li>展开后是完整的「中文 / 半角 / 中文符号 / 简体」状态开关与截图、语音、设置按钮，可在设置里逐项勾选，至少保留一个</li>
+              <li>「中文 / 半角 / 中文符号 / 简体」是常态组合，一律深墨字；只有切到英文、全角、英文标点或繁体时，对应按钮才转为朱砂</li>
+              <li>关闭紧凑模式即可始终显示全部按钮；停止输入后自动隐藏（1–3600 秒，默认 60 秒）、全屏应用暂不显示、可拖动并记住位置</li>
             </ul>
           </div>
           <figure class="bar-frame reveal">
@@ -326,17 +327,18 @@
         <span class="rail-name">设置</span>
       </header>
       <div class="sec-body">
-        <h2 id="settings-title" class="reveal">八页设置，<br>把习惯交还给你。</h2>
-        <p class="sec-lead reveal">独立的 iced 设置界面，草稿式编辑：改动先在界面里预览，点「应用」或「确定」才写入 config.ini；每张卡片都能单独恢复默认，整份配置可导出为 .ini 备份。浅色与深色沿用同一套素笺配色。</p>
+        <h2 id="settings-title" class="reveal">九页设置，<br>把习惯交还给你。</h2>
+        <p class="sec-lead reveal">独立的 iced 设置界面，草稿式编辑：改动先在界面里预览，点「应用」或「确定」才写入 config.ini；每张卡片都能单独恢复默认。我的词与学习记录收进独立的「我的词管理」窗口，所有导入导出统一放到新增的「备份」页；浅色与深色沿用同一套素笺配色。</p>
 
         <div class="set-grid">
           <ol class="tablist">
-            <li class="reveal"><span class="tab-name">常用</span><span class="tab-desc">状态栏按钮与自动隐藏、输入方案、模糊音、符号与自定义标点键、配置导入导出</span></li>
-            <li class="reveal"><span class="tab-name">外观</span><span class="tab-desc">主题、不透明度、投影；候选窗形态与排列、每页候选数、字号字重与字体、选中浅底与配色</span></li>
+            <li class="reveal"><span class="tab-name">常用</span><span class="tab-desc">状态栏紧凑模式 / 自动隐藏、输入辅助、输入方案、模糊音、符号与自定义标点键；开机自启默认强制开启，不再提供关闭入口</span></li>
+            <li class="reveal"><span class="tab-name">外观</span><span class="tab-desc">主题、不透明度、投影；候选窗形态与排列、每页候选数、字号字重与字体、字体平滑、选中底色与下划线色等自定义配色</span></li>
             <li class="reveal"><span class="tab-name">快捷键</span><span class="tab-desc">8 个全局热键逐个开关与录制；语音「按住说话」或「按一下开始」</span></li>
             <li class="reveal"><span class="tab-name">输入法</span><span class="tab-desc">输入法管理器：调整 Win+空格 顺序、设为默认、录制切换快捷键、移除与恢复</span></li>
-            <li class="reveal"><span class="tab-name">语音</span><span class="tab-desc">离线语音包的下载与本地安装、用户词典、可选的云端识别</span></li>
-            <li class="reveal"><span class="tab-name">词库</span><span class="tab-desc">用户词典学习开关、词条浏览与清理、TSV 导入导出、自定义短语</span></li>
+            <li class="reveal"><span class="tab-name">语音</span><span class="tab-desc">离线语音包的下载与本地安装、用户词典、可选的云端识别；关闭云端识别时整张云端卡片自动收起</span></li>
+            <li class="reveal"><span class="tab-name">词库</span><span class="tab-desc">词库概况与学习开关、自定义短语；我的词、学习记录在独立「我的词管理」窗口分页管理</span></li>
+            <li class="reveal"><span class="tab-name">备份</span><span class="tab-desc">统一管理导入导出：完整备份（设置 + 我的词 + 短语 + 学习词库）一键导出 / 导入，也支持我的词 TSV 单独导入导出</span></li>
             <li class="reveal"><span class="tab-name">更新</span><span class="tab-desc">检查更新、版本说明与校验信息、下载并安装</span></li>
             <li class="reveal"><span class="tab-name">关于</span><span class="tab-desc">版本与许可、导出诊断包、打开配置 / 日志 / 崩溃目录</span></li>
           </ol>
@@ -427,7 +429,7 @@
               <span class="step-num">01</span>
               <div class="step-body">
                 <h3>下载安装包</h3>
-                <p><code>Zime-2.1.4-setup.exe</code>，含 64 位与 32 位组件，117.7 MB（123,437,056 字节）。也可在 GitHub Releases 页面手动选择 Assets 下载。</p>
+                <p><code>Zime-2.1.5-setup.exe</code>，含 64 位与 32 位组件，117.7 MB（123,437,056 字节）。也可在 GitHub Releases 页面手动选择 Assets 下载。</p>
               </div>
             </li>
             <li class="step reveal">
@@ -453,15 +455,15 @@
             </li>
           </ol>
 
-          <aside class="dl-panel reveal" style="--d:.08s" aria-label="下载 V2.1.4">
+          <aside class="dl-panel reveal" style="--d:.08s" aria-label="下载 V2.1.5">
             <div class="dl-head">
               <div>
-                <p class="dl-ver">V2.1.4</p>
+                <p class="dl-ver">V2.1.5</p>
                 <p class="dl-sub">正式版 · 2027-01-02 · Windows 10 / 11</p>
               </div>
               <img src="assets/img/zime-icon.png" width="46" height="46" alt="">
             </div>
-            <a class="btn btn-primary btn-block" href="https://github.com/izyw/Zime/releases/download/v2.1.4/Zime-2.1.4-setup.exe">
+            <a class="btn btn-primary btn-block" href="https://github.com/izyw/Zime/releases/download/v2.1.5/Zime-2.1.5-setup.exe">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11.2m0 0 4.2-4.2M12 14.7 7.8 10.5M5 19.5h14"/></svg>
               <span>下载安装包 · 117.7 MB</span>
             </a>
@@ -470,13 +472,13 @@
             <div class="dl-hash">
               <div class="dl-hash-head">
                 <span>SHA-256</span>
-                <button class="copy-btn" type="button" data-copy="8709229f8f611ad015af4eef5f880686d326fb59fdafbce2d2b824863456dacc" aria-label="复制安装包的 SHA-256 校验值">
+                <button class="copy-btn" type="button" data-copy="7eb014d3fe7a48e38f9c244626957715a269e0324f5fec63bd9c500bc37d75ef" aria-label="复制安装包的 SHA-256 校验值">
                   <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
                   <span>复制</span>
                 </button>
               </div>
-              <code class="hash">8709229f8f611ad015af4eef5f880686d326fb59fdafbce2d2b824863456dacc</code>
-              <p class="dl-verify">PowerShell 校验：<code>Get-FileHash .\Zime-2.1.4-setup.exe -Algorithm SHA256</code></p>
+              <code class="hash">7eb014d3fe7a48e38f9c244626957715a269e0324f5fec63bd9c500bc37d75ef</code>
+              <p class="dl-verify">PowerShell 校验：<code>Get-FileHash .\Zime-2.1.5-setup.exe -Algorithm SHA256</code></p>
             </div>
             <p class="dl-note">文件大小 123,437,056 字节。需要 Windows 10 / 11（64 位系统），32 位与 64 位程序均可使用。卸载可在系统设置中完成，用户配置与词库会保留。</p>
           </aside>
@@ -489,16 +491,16 @@
           </div>
           <div class="recent-grid">
             <article class="rel reveal">
-              <div class="rel-ver"><strong>V2.1.4</strong><time datetime="2027-01-02">2027-01-02</time></div>
-              <p>候选窗字体启用类 macOS 灰度平滑渲染参数（自然对称光栅化、gamma 1.8、enhancedContrast 0.45），笔画更饱满细腻；设置 → 外观新增「首选项背景色」与「首选项下划线色」两个独立颜色选项，支持预设与自定义 #RRGGBB。</p>
+              <div class="rel-ver"><strong>V2.1.5</strong><time datetime="2027-01-02">2027-01-02</time></div>
+              <p>紧凑状态栏改用更窄的「>」箭头，只在指向箭头时从箭头位置单侧展开；移除候选窗小三角；我的词与学习记录升级为独立管理窗口；新增统一「备份」页；选中底色与下划线色可自定义；云端识别关闭时卡片自动收起；移除开机自启卡片。官网文案同步更新。</p>
             </article>
             <article class="rel reveal" style="--d:.06s">
-              <div class="rel-ver"><strong>V2.0.6</strong><time datetime="2026-12-30">2026-12-30</time></div>
-              <p>假词治理：候选里那些「编出来的词」从引擎、词库与用户词学习三处根治——短输入不再用字词硬拼出伪词，词库剔除三千余条占位口语碎片，读音对不上的历史自造词也不再顶到首屏。</p>
+              <div class="rel-ver"><strong>V2.1.5</strong><time datetime="2027-01-02">2027-01-02</time></div>
+              <p>候选窗字体启用类 macOS 灰度平滑渲染参数（自然对称光栅化、gamma 1.8、enhancedContrast 0.45），笔画更饱满细腻；设置 → 外观新增「首选项背景色」与「首选项下划线色」两个独立颜色选项。</p>
             </article>
             <article class="rel reveal" style="--d:.12s">
-              <div class="rel-ver"><strong>V2.0.5</strong><time datetime="2026-12-30">2026-12-30</time></div>
-              <p>体验细节 8 项：后台自动检查更新（仅状态栏红点提示，可在「更新」页关闭）、安装包瘦身（语音运行库改随语音包分发，主包 67.3 MB）、新增「开机自启」开关、升级后提示占用旧版组件的程序、候选窗首帧预热与连续输入不跳、诊断包一页式概览，以及配置导入导出迁移核实。</p>
+              <div class="rel-ver"><strong>V2.1.3</strong><time datetime="2027-01-02">2027-01-02</time></div>
+              <p>新增上屏后 Backspace 回退重开候选、拼音串内部光标编辑、纯英文精确大小写候选、状态栏紧凑模式；候选窗支持多音节拼音分层显示。</p>
             </article>
           </div>
         </div>
